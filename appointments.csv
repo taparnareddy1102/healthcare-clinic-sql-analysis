@@ -1,0 +1,7 @@
+VisitID,AppointmentDate,Department,ArrivalTime,ConsultationTime,Attendance,WaitMinutes
+V01,2026-01-05,General,09:00,09:25,Attended,25
+V02,2026-01-05,Cardiology,10:00,10:45,Attended,45
+V03,2026-01-05,Pediatrics,11:00,11:10,Attended,10
+V04,2026-01-05,Cardiology,,,No-show,
+V05,2026-01-05,General,09:30,10:00,Attended,30
+V06,2026-01-05,General,,,No-show,

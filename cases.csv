@@ -1,0 +1,7 @@
+CaseID,AgeBand,Department
+P01,18-29,General
+P02,30-49,Cardiology
+P03,18-29,General
+P04,50+,Cardiology
+P05,0-17,Pediatrics
+P06,30-49,General

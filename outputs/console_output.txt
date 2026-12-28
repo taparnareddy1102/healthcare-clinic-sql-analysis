@@ -1,0 +1,65 @@
+$ sqlite3 -header -column clinic.db < clinic_analysis.sql
+VisitID  Department  WaitMinutes
+-------  ----------  -----------
+V02      Cardiology  45.0       
+Department  ScheduledAppointments
+----------  ---------------------
+General     3                    
+Cardiology  2                    
+Pediatrics  1                    
+AverageValidWaitMinutes
+-----------------------
+27.5                   
+
+$ sqlite3 -header -column clinic.db "SELECT * FROM clinic ORDER BY VisitID;"
+VisitID  Department  WaitMinutes
+-------  ----------  -----------
+V01      General     25.0       
+V02      Cardiology  45.0       
+V03      Pediatrics  10.0       
+V04      Cardiology             
+V05      General     30.0       
+V06      General                
+
+$ python3 tests/run_tests.py
+==========================================================================
+TASK-HPDA-03 - Clinic SQL validation
+==========================================================================
+
+--- 1. Clean database rebuild ---
+[PASS] Schema creation works (clinic table exists)
+[PASS] All six appointments are inserted  -> rows = 6
+[PASS] Attended appointments = 4  -> attended = 4
+[PASS] No-shows = 2  -> no-shows = 2
+
+--- 2. Required answer queries ---
+[PASS] Query 1 returns exactly V02  -> result = ['V02']
+[PASS] Query 1 wait is 45 minutes  -> wait = 45.0
+[PASS] Query 2 department counts match (General 3, Cardiology 2, Pediatrics 1)  -> counts = {'General': 3, 'Cardiology': 2, 'Pediatrics': 1}
+[PASS] Query 2 total scheduled appointments = 6  -> total = 6
+[PASS] Query 3 average valid waiting minutes = 27.5  -> average = 27.5
+[PASS] AVG() ignores NULL no-show waits automatically (4 valid waits)  -> COUNT(WaitMinutes) = 4
+[PASS] AVG() equals manual SUM/COUNT over attended visits  -> manual average = 27.5
+
+--- 3. CSV source consistency ---
+[PASS] CSV has the same 6 appointments as the database  -> csv rows = 6
+[PASS] CSV attended / no-show split matches (4 / 2)  -> csv = 4 attended, 2 no-shows
+[PASS] CSV attended waiting minutes average to 27.5  -> csv average = 27.5
+[PASS] CSV no-show rows have a blank waiting time
+
+--- 4. Boundary test (temporary copy, 30-minute boundary) ---
+[PASS] Boundary: a 30-minute wait is NOT returned by '> 30'  -> returned = ['V02', 'V98']
+[PASS] Boundary: a 31-minute wait IS returned by '> 30'  -> returned = ['V02', 'V98']
+[PASS] Boundary: original V02 still returned  -> returned = ['V02', 'V98']
+[PASS] Boundary: NULL wait never satisfies '> 30'  -> rows = []
+[PASS] Failure case: unknown department returns 0 rows without error  -> rows = []
+[PASS] AVG() still ignores NULL after adding another no-show  -> average = 28.5
+
+--- 5. Deliverable database integrity ---
+[PASS] Deliverable clinic.db still contains exactly the 6 supplied records  -> rows = 6
+[PASS] Deliverable clinic.db has the original visit IDs only  -> ids = ['V01', 'V02', 'V03', 'V04', 'V05', 'V06']
+[PASS] Deliverable clinic.db still has the 2 original NULL no-shows  -> null waits = 2
+
+==========================================================================
+RESULT: 24 passed, 0 failed, 24 total
+==========================================================================

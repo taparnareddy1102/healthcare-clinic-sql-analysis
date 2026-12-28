@@ -1,0 +1,4 @@
+# Optional: only needed to run analysis.ipynb.
+# clinic_analysis.sql and tests/run_tests.py require no extra Python packages.
+pandas>=2.2,<3.0
+matplotlib>=3.8,<4.0
