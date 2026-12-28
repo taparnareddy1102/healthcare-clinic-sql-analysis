@@ -1,126 +1,202 @@
-# TASK-HPDA-03 — Three Clinic SQL Questions
+# Healthcare Clinic SQL Analysis
 
-A beginner-friendly healthcare data analytics portfolio project using **SQLite**, **SQL**, **CSV**, and **Python / Jupyter Notebook** to answer three clinic appointment questions on a small fictional dataset.
+### Healthcare Operations Analytics | SQLite | SQL | Python | Data Analysis
 
-> **Data notice:** All records in this repository are **100% fictional and synthetic** (provided by EdBytes under CC0 1.0 for learning). No real patient information is included, and no medical or treatment claim is made.
+[![SQL](https://img.shields.io/badge/SQL-SQLite-blue)](https://www.sqlite.org/)
+[![Python](https://img.shields.io/badge/Python-3.x-yellow)](https://www.python.org/)
+[![Jupyter](https://img.shields.io/badge/Notebook-Jupyter-orange)](https://jupyter.org/)
+[![Domain](https://img.shields.io/badge/Domain-Healthcare-green)](https://github.com/)
 
----
+## Project Overview
 
-## Project Objectives
+This project demonstrates how SQL and data analytics can be applied to healthcare clinic operations to answer practical business questions.
 
-1. Load and query the supplied fictional `clinic` table in SQLite.
-2. Answer **exactly three** SQL questions:
-   - **Query 1:** Find Cardiology appointments with a waiting time **greater than 30 minutes**.
-   - **Query 2:** Count **scheduled appointments** by department.
-   - **Query 3:** Calculate the **average valid waiting minutes**, excluding `NULL` waiting times for no-shows.
-3. Document `NULL` handling, boundary testing (`30` minutes vs `> 30` minutes), and verification results.
-4. Package the work cleanly for GitHub portfolio presentation.
+Using a fictional clinic appointment dataset, the project explores appointment scheduling, departmental workload, and patient waiting times.
 
----
+The objective is to transform structured healthcare data into meaningful insights that can support operational monitoring and data-driven decision-making.
 
-## Key Results
+## Business Problem
 
-| Check | Expected | Actual |
-|---|---|---|
-| Total scheduled appointments | 6 | 6 |
-| Attended appointments | 4 | 4 |
-| No-shows (`NULL` wait) | 2 | 2 |
-| Query 1: Cardiology wait > 30 min | V02 | **V02** (45.0 min) |
-| Query 2: Department counts | General 3, Cardiology 2, Pediatrics 1 | **General 3, Cardiology 2, Pediatrics 1** |
-| Query 3: Average valid waiting time | 27.5 min | **27.5 min** |
+Healthcare clinics need to monitor appointment operations to understand patient waiting times, departmental activity, and scheduling patterns.
 
----
+This project uses SQL queries to investigate three important operational questions and generate structured outputs for analysis.
 
-## Tools & Technologies
+## Business Questions
 
-- **SQLite 3** (`sqlite3` CLI and Python `sqlite3` module)
-- **SQL** (`CREATE TABLE`, `INSERT`, `SELECT`, `WHERE`, `GROUP BY`, `COUNT(*)`, `AVG()`, `ORDER BY`)
-- **CSV** (`appointments.csv`, `cases.csv`)
-- **Python 3 / Jupyter Notebook** (`analysis.ipynb` for `cases.csv` exploration)
+### 1. Cardiology Waiting Time Analysis
+Identify Cardiology appointments with waiting times greater than 30 minutes.
 
----
+**Business purpose:** Highlight appointments with longer waiting times for operational review.
 
-## SQL Concepts Practised
+### 2. Scheduled Visits by Department
+Calculate the number of scheduled visits across different departments.
 
-- Filtering rows with `WHERE` and compound conditions (`AND`)
-- Strict boundary comparisons (`WaitMinutes > 30` excludes exactly `30`)
-- Handling `NULL` values properly (`NULL` is not `0`; `AVG()` skips `NULL`; comparisons with `NULL` never evaluate to true)
-- Counting all scheduled rows with `COUNT(*)` vs non-NULL measurements with `COUNT(WaitMinutes)`
-- Grouping and sorting results with `GROUP BY` and `ORDER BY`
-- Verifying queries from a clean database rebuild
+**Business purpose:** Understand appointment distribution and departmental workload.
 
----
+### 3. Average Valid Patient Waiting Time
+Calculate the average waiting time using valid waiting-time records while excluding no-show appointments and missing waiting-time values.
 
-## Repository Structure
+**Business purpose:** Provide a more meaningful waiting-time measure based on valid appointment records.
+
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| SQLite | Database management |
+| SQL | Data querying and analysis |
+| Python | Supporting data analysis |
+| Jupyter Notebook | Interactive analysis |
+| CSV | Dataset storage |
+| Markdown | Project documentation |
+
+## Project Structure
 
 ```text
 TASK-HPDA-03-Clinic-SQL/
-├── README.md                 # Project landing page (this file)
-├── REPORT.md                 # Full beginner-friendly project report
-├── clinic_report.md          # Concise SQL-focused report
-├── clinic_analysis.sql       # Final executable SQL script (3 answer queries)
-├── clinic.db                 # SQLite database built from clinic_analysis.sql
-├── analysis.ipynb            # Executed Jupyter notebook (cases.csv analysis)
-├── appointments.csv          # Original supplied fictional appointments dataset
-├── cases.csv                 # Original supplied fictional cases dataset
-├── practice.sql              # Original supplied starter SQL script
-├── CLINIC-GUIDE.md           # Original supplied clinic guide
-├── PASS-CHECKLIST.md         # Original supplied pass checklist
-├── START-HERE.md             # Original supplied starter overview
-├── guide.md                  # Original supplied task guide
-├── LICENSE.txt               # CC0 1.0 licence notice from starter pack
-├── requirements.txt          # Python packages for analysis.ipynb only
-├── .gitignore                # Excludes caches and temporary files
-├── tests/
-│   └── run_tests.py          # Automated validation & boundary test suite (24 checks)
+│
+├── README.md
+├── START-HERE.md
+├── CLINIC-GUIDE.md
+├── REPORT.md
+├── clinic_report.md
+├── guide.md
+├── PASS-CHECKLIST.md
+├── LICENSE.txt
+│
+├── appointments.csv
+├── cases.csv
+├── clinic.db
+│
+├── clinic_analysis.sql
+├── practice.sql
+├── analysis.ipynb
+├── requirements.txt
+│
 ├── outputs/
-│   ├── query_results.txt     # Raw SQLite output from clinic_analysis.sql
-│   ├── query_results.md      # Formatted query output tables
-│   ├── test_results.txt      # Raw automated test output (24 passed, 0 failed)
-│   └── console_output.txt    # Combined terminal transcript
-└── screenshots/
-    └── query_and_test_output.png  # Rendered view of real outputs/ files
+│   ├── console_output.txt
+│   ├── query_results.md
+│   ├── query_results.txt
+│   └── test_results.txt
+│
+├── screenshots/
+│   └── query_and_test_output.png
+│
+└── tests/
+    └── run_tests.py
 ```
 
----
+## Analysis Workflow
+
+1. Organize the fictional clinic appointment data.
+2. Work with the SQLite database.
+3. Write SQL queries to answer the three business questions.
+4. Apply filtering and aggregation to extract relevant information.
+5. Generate query outputs.
+6. Validate the project using the included test script.
+7. Document the findings and analysis workflow.
+
+## Key SQL Concepts Demonstrated
+
+- SELECT statements
+- WHERE conditions
+- Aggregate functions
+- GROUP BY
+- ORDER BY
+- NULL handling
+- Filtering appointment records
+- Average calculations
+- Department-wise analysis
 
 ## How to Run the Project
 
-### 1. Run the SQL script in SQLite
+### Prerequisites
+
+- Python 3.x
+- SQLite
+- Jupyter Notebook (optional)
+
+### Step 1: Clone the repository
 
 ```bash
-sqlite3 -header -column clinic.db < clinic_analysis.sql
+git clone https://github.com/taparnareddy1102/healthcare-clinic-sql-analysis.git
 ```
 
-This rebuilds the `clinic` table from scratch, inserts the 6 fictional appointments, and prints the outputs of all 3 required queries.
-
-### 2. Run the automated tests
+### Step 2: Navigate to the project folder
 
 ```bash
-python3 tests/run_tests.py
+cd healthcare-clinic-sql-analysis
 ```
 
-Requires only the Python standard library. It verifies the clean rebuild, all 3 queries, CSV consistency, `NULL` handling, the 30-minute boundary test (on a temporary copy), and that the deliverable `clinic.db` remains unchanged.
+### Step 3: Run the SQL analysis
 
-### 3. Open the Jupyter notebook (optional)
+Open `clinic.db` using an SQLite-compatible database tool and execute:
+
+```text
+clinic_analysis.sql
+```
+
+### Step 4: Run the Python validation script
 
 ```bash
-pip install -r requirements.txt
-jupyter notebook analysis.ipynb
+python tests/run_tests.py
 ```
 
-`analysis.ipynb` analyses `cases.csv` (not appointment data) using `pandas`, `matplotlib`, and `sqlite3`.
+### Step 5: Explore the Jupyter Notebook
+
+Open `analysis.ipynb` to review the supporting analysis.
+
+## Project Deliverables
+
+- SQLite database containing fictional clinic data.
+- SQL queries addressing three healthcare operational questions.
+- Python/Jupyter Notebook for supporting analysis.
+- Query results and console outputs.
+- Test script and validation results.
+- Project report and documentation.
+
+## Skills Demonstrated
+
+**Technical Skills**
+- SQL and SQLite
+- Data querying and filtering
+- Data aggregation
+- Python fundamentals
+- Data validation
+- Analytical documentation
+
+**Business Analysis Skills**
+- Business question identification
+- Healthcare operations analysis
+- Translating business problems into SQL queries
+- Interpreting operational data
+- Data-driven decision support
+
+## Dataset Disclaimer
+
+This project uses fictional healthcare appointment data created for educational and portfolio purposes.
+
+It does not contain real patient records or confidential healthcare information.
+
+## Project Information
+
+| Field | Details |
+|---|---|
+| Project | Three Clinic SQL Questions |
+| Task ID | TASK-HPDA-03 |
+| Domain | Healthcare Data Analytics |
+| Database | SQLite |
+| Query Language | SQL |
+| Supporting Tools | Python, Jupyter Notebook |
+| Repository | [GitHub Repository](https://github.com/taparnareddy1102/healthcare-clinic-sql-analysis) |
+
+## Conclusion
+
+This project demonstrates the application of SQL-based analysis to healthcare clinic operations.
+
+By answering three practical business questions, it showcases how structured data can be used to examine waiting times, appointment scheduling, and departmental activity.
+
+The project forms part of my healthcare and pharmaceutical business analytics portfolio.
 
 ---
 
-## Reports & Documentation
-
-- Full project report: [`REPORT.md`](REPORT.md)
-- SQL-only report: [`clinic_report.md`](clinic_report.md)
-- Formatted query outputs: [`outputs/query_results.md`](outputs/query_results.md)
-
----
-
-## Licence
-
-The synthetic worksheets, code, and teaching assets from the starter pack are provided by EdBytes under **CC0 1.0** for unrestricted learning and reuse. See [`LICENSE.txt`](LICENSE.txt).
+**Thank you for visiting this project!**
